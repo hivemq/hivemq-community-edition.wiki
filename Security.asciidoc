@@ -4,8 +4,8 @@
 :oracle-cipher-suites: https://docs.oracle.com/javase/8/docs/technotes/guides/security/SunProviders.html#SupportedCipherSuites
 :linux-die-urandom: https://linux.die.net/man/4/urandom
 :media-ccc-urandom: https://media.ccc.de/v/32c3-7441-the_plain_simple_reality_of_entropy#video&t=1262
-:listener: xref:listeners.adoc
-:howto: xref:howtos.adoc
+:listener: https://github.com/hivemq/hivemq-community-edition/wiki/Listener-configuration
+:howto: https://github.com/hivemq/hivemq-community-edition/wiki/HowTos
 
 = Security
 
