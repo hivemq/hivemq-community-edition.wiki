@@ -1,8 +1,6 @@
-:getting-started-guide: https://www.hivemq.com/resources/getting-started/
-:hivemq-downloads: https://www.hivemq.com/downloads/
 :hivemq-windows-service: https://hivemq.com/additional-software/hivemq-windows-service.zip
 :sales-mail: mailto:sales@hivemq.com
-:config: xref:configuration.adoc
+:config: https://github.com/hivemq/hivemq-community-edition/wiki/Configuration
 
 
 = General installation information
