@@ -1,6 +1,4 @@
 :logback: https://logback.qos.ch/
-:session-expiry: https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#session--and-message-expiry
-
 = Logging
 
 Per default, HiveMQ writes all log data to the `log` subfolder.
@@ -98,7 +96,7 @@ A log statement for an MQTT 5 client using a reason string looks like this:
 
 === Client Session Expiry
 
-The {session-expiry}#session-expiry[session expiry] describes the amount of time (in seconds) that has to pass after the client disconnected before its session expires.
+The https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#session--and-message-expiry[session expiry] describes the amount of time (in seconds) that has to pass after the client disconnected before its session expires.
 In case the client (same client ID) reconnects before the expiry time ends, the timer is reset.
 
 A statement like the following will be logged when HiveMQ removes an expired client session from its persistence.
