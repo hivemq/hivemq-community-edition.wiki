@@ -168,12 +168,3 @@ For our example the fixed `hosts` file looks like:
 127.0.0.1   localhost pc01.hivemq.example
 ::1         localhost pc01.hivemq.example
 ----
-
-[#time]
-== Time Synchronization
-
-It is necessary for all cluster nodes to have the same consistent accurate time.
-In case of TTL a time de-synchronization could lead to inconsistent data as messages could be marked as expired on one node while they are still valid on another.
-
-There are different solutions for this synchronization problem. One possible solution is NTP - the Network Time Protocol.
-It uses external sources like atomic clocks or NTP servers to obtain the accurate time. In unix operation systems the NTP is implemented as the daemon ntpd.
