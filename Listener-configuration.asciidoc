@@ -1,3 +1,9 @@
+:security: xref:security.adoc
+:howto: xref:howtos.adoc
+:overload-protection: xref:restrictions.adoc#throttle-connections
+:websocket-list: https://caniuse.com/#feat=websockets
+:hivemq-thread: https://groups.google.com/forum/#!topic/hivemq/30MbEq3Xv9Q
+
 = Listeners
 
 By default HiveMQ binds to port *1883*, which is the default MQTT port.
