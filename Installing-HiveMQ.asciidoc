@@ -7,10 +7,7 @@
 
 = General installation information
 
-This guide explains the default installation, if you want to try and evaluate HiveMQ without installation you can follow the
-{getting-started-guide}[Getting Started Guide^] instead.
-
-HiveMQ comes as a zip file which contains the executables, init scripts and sample configurations.
+HiveMQ CE can be packaged into a zip file, which contains the executables, init scripts and sample configurations.
 
 The zip contains the following directories:
 
