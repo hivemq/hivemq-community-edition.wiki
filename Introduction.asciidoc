@@ -1,0 +1,93 @@
+:mqtt-org-url: https://mqtt.org
+:mqtt-essentials-series: https://www.hivemq.com/mqtt-essentials-wrap-up/
+:mqtt-wiki: https://github.com/mqtt/mqtt.github.io/wiki
+:oasis-committee: https://www.oasis-open.org/committees/
+:mqtt-3-1: https://public.dhe.ibm.com/software/dw/webservices/ws-mqtt/mqtt-v3r1.html
+:mqtt-3-1-1: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html
+:mqtt-5-0: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+:mqtt-3-1-1-qos-1: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/csprd02/mqtt-v3.1.1-csprd02.html#_Ref384138490
+:shared-subscriptions: xref:shared-subscriptions.adoc
+:websockets: xref:listeners.adoc
+
+= Introduction
+
+HiveMQ is a {mqtt-org-url}[MQTT broker^] tailored specifically for enterprises, which find themselves in
+the emerging age of Machine-to-Machine communication (M2M) and the Internet of Things. +
+It was built from the ground up with maximum scalability and enterprise-ready security concepts in mind.
+HiveMQ implements the {mqtt-wiki}[MQTT protocol^], the de-facto M2M messaging standard,
+and through its 100% compliance to the specification, it is leading when it comes to professional
+adoption of all possibilities of the Internet of Things for companies. +
+As members of the {oasis-committee}[OASIS committee^], the HiveMQ team was directly involved in the creation and release of {mqtt-5-0}[MQTT 5.0^], the newest version of the lightweight protocol.
+
+
+
+[TIP]
+.New to MQTT?
+====
+If you are new to MQTT and want to learn about the specific protocol features and concepts, we recommend to read our
+{mqtt-essentials-series}[MQTT Essentials series^]. In this series you can learn about:
+
+. https://www.hivemq.com/mqtt-essentials-part-1-introducing-mqtt/[An introduction to MQTT^]
+. https://www.hivemq.com/mqtt-essentials-part2-publish-subscribe/[Publish & Subscribe Basics^]
+. https://www.hivemq.com/mqtt-essentials-part-3-client-broker-connection-establishment/[Client, Broker and Connection Establishment^]
+. https://www.hivemq.com/mqtt-essentials-part-4-mqtt-publish-subscribe-unsubscribe/[Publish, Subscribe & Unsubscribe^]
+. https://www.hivemq.com/mqtt-essentials-part-5-mqtt-topics-best-practices/[Topics & Best Practices^]
+. https://www.hivemq.com/mqtt-essentials-part-6-mqtt-quality-of-service-levels/[Quality of Service Levels^]
+. https://www.hivemq.com/mqtt-essentials-part-7-persistent-session-queuing-messages/[Persistent Session and Queuing Messages^]
+. https://www.hivemq.com/mqtt-essentials-part-8-retained-messages/[Retained Messages^]
+. https://www.hivemq.com/mqtt-essentials-part-9-last-will-and-testament/[Last Will and Testament^]
+. https://www.hivemq.com/mqtt-essentials-part-10-alive-client-take-over/[Keep Alive & Client Take-Over^]
+. https://www.hivemq.com/mqtt-essentials-special-mqtt-over-websockets/[MQTT over WebSockets^]
+
+====
+
+
+[#mqtt]
+== HiveMQ MQTT compliance
+
+HiveMQ Community Edition is 100% MQTT compliant and implements all MQTT features.
+
+[#versions]
+=== Supported MQTT versions
+
+The following MQTT versions are fully supported:
+
+* {mqtt-3-1}[MQTT 3.1^]
+* {mqtt-3-1-1}[MQTT 3.1.1^]
+* {mqtt-5-0}[MQTT 5.0^]
+
+[#mqtt-features]
+=== Supported MQTT features
+
+*All MQTT features are 100% supported* for single node and {cluster}[clustered deployments], including:
+
+* Retained Messages
+* QoS 0
+* QoS 1
+* QoS 2
+* Clean & Persistent Sessions
+* Queued Messages
+* Last Will and Testament (LWT)
+* Dynamic Topics
+* Wildcard Subscriptions
+* Username / Password Fields
+* MQTT Client Takeovers
+* MQTT Ordered Topic guarantees for QoS 1 and 2
+* MQTT Client Load Balancing with {shared-subscriptions}[Shared Subscriptions]
+
+[#extra-features]
+==== Additional features
+
+HiveMQ adds many additional features on top of its MQTT core, including:
+
+* {websockets}#websockets[WebSockets]
+
+[NOTE]
+.Third party MQTT libraries
+All additional features are compatible with most MQTT client libraries.
+
+[#qos1]
+==== Acknowledging QoS 1 messages
+
+HiveMQ acknowledges an incoming QoS 1 message directly after the message arrived at the broker.
+Onward delivery to subscribing clients locally and in the cluster takes place immediately after message receipt as defined in the {mqtt-3-1-1-qos-1}[MQTT Specification^].
