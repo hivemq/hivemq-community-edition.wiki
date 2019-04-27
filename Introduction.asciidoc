@@ -6,8 +6,8 @@
 :mqtt-3-1-1: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html
 :mqtt-5-0: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
 :mqtt-3-1-1-qos-1: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/csprd02/mqtt-v3.1.1-csprd02.html#_Ref384138490
-:shared-subscriptions: xref:shared-subscriptions.adoc
-:websockets: https://github.com/hivemq/hivemq-community-edition/wiki/listener-configuration
+:shared-subscriptions: https://github.com/hivemq/hivemq-community-edition/wiki/Shared-Subscriptions
+:websockets: https://github.com/hivemq/hivemq-community-edition/wiki/Listener-configuration
 
 = Introduction
 
@@ -59,7 +59,7 @@ The following MQTT versions are fully supported:
 [#mqtt-features]
 === Supported MQTT features
 
-*All MQTT features are 100% supported* for single node and {cluster}[clustered deployments], including:
+*All MQTT features are 100% supported* including:
 
 * Retained Messages
 * QoS 0
