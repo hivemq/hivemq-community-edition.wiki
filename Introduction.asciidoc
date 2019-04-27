@@ -7,7 +7,7 @@
 :mqtt-5-0: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
 :mqtt-3-1-1-qos-1: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/csprd02/mqtt-v3.1.1-csprd02.html#_Ref384138490
 :shared-subscriptions: xref:shared-subscriptions.adoc
-:websockets: listener-configuration
+:websockets: https://github.com/hivemq/hivemq-community-edition/wiki/listener-configuration
 
 = Introduction
 
