@@ -41,11 +41,11 @@ With standard publish / subscribe mechanisms every subscriber gets its own copy 
 When using shared subscriptions, each subscription group, which can be conceptually imagined as a virtual client, acts as proxy for multiple real subscribers at once.
 HiveMQ then selects one subscriber of the group and delivers the message. The following picture demonstrates the principle:
 
-image::https://www.hivemq.com/docs/4.1/hivemq/_images/shared-subscriptions/shared-subscriptions.gif
+
 
 There can be an arbitrary number of Shared Subscription Groups in a HiveMQ deployment. So for example the following scenario would be possible:
 
-image::https://www.hivemq.com/docs/4.1/hivemq/_images/shared-subscriptions/shared-subscriptions-multiple-groups.png
+
 
 In this example there are two different groups with 2 subscribing clients in each shared subscription group. Both groups have the same subscription but have different group identifiers.
 When a publisher sends a message with a matching topic, one (and only one) client of each group receives the message.
