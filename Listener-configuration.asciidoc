@@ -1,6 +1,4 @@
-:security: xref:security.adoc
-:howto: xref:howtos.adoc
-:overload-protection: xref:restrictions.adoc#throttle-connections
+:howto: https://github.com/hivemq/hivemq-community-edition/wiki/HowTos
 :websocket-list: https://caniuse.com/#feat=websockets
 :hivemq-thread: https://groups.google.com/forum/#!topic/hivemq/30MbEq3Xv9Q
 
@@ -129,8 +127,8 @@ properties:
 
 |Name                           |Default                            |Mandatory  |Description
 
-|protocols                      |All protocols enabled by Netty     |no         |The enabled {security}#communication-protocol[protocols]
-|cipher-suites                  |All cipher suites enabled by Netty |no         |The enabled {security}#cipher-suites[cipher-suites]
+|protocols                      |All protocols enabled by Netty     |no         |The enabled https://github.com/hivemq/hivemq-community-edition/wiki/Security#communication-protocol[protocols]
+|cipher-suites                  |All cipher suites enabled by Netty |no         |The enabled https://github.com/hivemq/hivemq-community-edition/wiki/Security#cipher-suites[cipher-suites]
 |client-authentication-mode     |"NONE"                             |no         |The client authentication mode, possibilities are NONE, OPTIONAL _(client certificate is used if presented)_, REQUIRED _(client certificate is required)_
 |handshake-timeout              |10000                              |no         |The SSL handshake timeout in milliseconds
 |keystore.path                  |none                               |yes        |The path to the key store where your certificate and private key are included
