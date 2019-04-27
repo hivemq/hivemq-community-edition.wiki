@@ -11,7 +11,7 @@
 ** https://github.com/hivemq/hivemq-community-edition/wiki/System-Requirements#operating-systems[Supported Operating Systems]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/System-Requirements#minimum-hardware-requirements[Minimum Hardware Requirements]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/System-Requirements#environment[Environment]
-**https://github.com/hivemq/hivemq-community-edition/wiki/System-Requirements#linux-configuration-optimizations[Linux Configuration Optimizations]
+** https://github.com/hivemq/hivemq-community-edition/wiki/System-Requirements#linux-configuration-optimizations[Linux Configuration Optimizations]
 
 * https://github.com/hivemq/hivemq-community-edition/wiki/Installing-HiveMQ[Installing HiveMQ]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Installing-HiveMQ#installation-on-unix-based-systems-linux-bsd-macos-x-unix[Linux]
