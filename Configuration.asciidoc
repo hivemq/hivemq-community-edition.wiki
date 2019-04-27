@@ -200,23 +200,12 @@ The `bind-address` in your config needs to be configured with an IPv6 address:
 |===
 |Listeners        |Status
 
-|TCP              |icon:check[]
-|TLS              |icon:question[]  footnoteref:[no-client-available,No MQTT Client Library available for testing this feature with IPv6]
-|WebSocket        |icon:check[]
-|Secure WebSocket |icon:question[] footnoteref:[no-client-available]
+|TCP              |yes
+|TLS              |?  footnoteref:[no-client-available,No MQTT Client Library available for testing this feature with IPv6]
+|WebSocket        |yes
+|Secure WebSocket |? footnoteref:[no-client-available]
 
 |===
-
-
-[#discovery]
-=== Cluster discovery with IPv6
-
-When using IPv6 some restrictions in terms of cluster discovery apply. The following lists the availability for each of the possible {cluster}#discovery[HiveMQ cluster discovery] options:
-
-* Static discovery with IPv6 works as usual.
-* Broadcast discovery with IPv6 is not available.
-* Multicast discovery can't be used for IPv6 in the current version of HiveMQ.
-
 
 [#addresses]
 === Special-use addresses for IPv6
