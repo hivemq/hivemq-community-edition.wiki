@@ -106,7 +106,7 @@ lsof -iTCP:1883
 To solve the issue, you have basically two options:
 
 . Stop the application already using that port.
-. Start the HiveMQ listener(s) on another port. You can learn more about starting HiveMQ on another port in the xref:configuration.adoc[Configuration Chapter].
+. Start the HiveMQ listener(s) on another port. You can learn more about starting HiveMQ on another port in the https://github.com/hivemq/hivemq-community-edition/wiki/Configuration[Configuration Chapter].
 
 [#slow-startup]
 == Troubleshooting slow HiveMQ start up times
