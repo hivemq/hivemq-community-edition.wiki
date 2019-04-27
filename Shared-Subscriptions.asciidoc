@@ -56,23 +56,10 @@ While technically possible, this can cause lots of confusion in understanding th
 __Our recommendation is to go with identical client subscriptions per shared subscription group__.
 
 [#single]
-== Shared Subscriptions in Single Node Deployments
+== Shared Subscription distribution
 
 In HiveMQ Single Node Deployments, the distribution mode of messages for a shared subscription group is **round-robin**.
 This guarantees that the load is distributed evenly across all active subscribers in the same shared subscription group.
-
-[#cluster]
-== Shared Subscriptions in Cluster Deployments
-
-Shared Subscriptions are designed to relieve cluster traffic and latency dramatically for high scalability deployments.
-In fact, __Shared Subscriptions are the recommended way to connect horizontally scaling backend systems with HiveMQ__ if the backend systems need to ingest data via MQTT.
-
-While Single Node deployments guarantee a round-robin behaviour for messages, these guarantees are not in place for cluster deployments.
-In HiveMQ cluster deployments, messages are distributed via probabilistic algorithm.
-If a PUBLISH is received on a specific node and one or more shared subscribers are available on the same node, these local shared subscribers have a higher probability of receiving the message.
-A small percentage of messages will still hit other cluster nodes and these cluster nodes distribute the message among their shared subscribers.
-
-It’s worth noting, that no round-robin algorithm is used for distributing (even on the same node), the messages will be distributed randomly.
 
 [#qos]
 == Shared subscriptions + QoS Levels
