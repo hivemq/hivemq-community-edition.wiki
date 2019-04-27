@@ -1,10 +1,7 @@
 :xml-schema: https://en.wikipedia.org/wiki/XML_Schema_(W3C)
 :mqtt-3-1-1-connection: http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html#_Ref383985930
 :mqtt-essentials-qos: http://www.hivemq.com/mqtt-essentials-part-6-mqtt-quality-of-service-levels/
-:listener: xref:listeners.adoc
-:cluster: xref:cluster.adoc
 :shared-sub: xref:shared-subscriptions.adoc
-:restrictions: xref:restrictions.adoc
 
 = Configuration
 
@@ -22,15 +19,7 @@ The `config.xml` file is read only once during the HiveMQ startup. A HiveMQ rest
 [#default]
 == Default Configuration
 
-HiveMQ is designed to use sensible default values. The default and standard {listener}#tcp[TCP listener] *binds to all interfaces* and *port 1883*.
-
-In addition to the TCP listener configuration, which is visible on the default configuration file, these {restrictions}[restrictions] are configured by default:
-
-* The maximum allowed client identifier length is _65535_
-* The maximum allowed topic length is _65535_
-* No maximum concurrent connection limit is applied
-* No bandwidth throttling will take place
-* Clients will get disconnected if they don't send a `CONNECT` message in _10 seconds_ after opening the TCP connection
+HiveMQ is designed to use sensible default values. The default and standard https://github.com/hivemq/hivemq-community-edition/wiki/Listener-configuration#tcp-listener[TCP listener] *binds to all interfaces* and *port 1883*.
 
 .HiveMQ Default Config
 [source,xml]
@@ -44,15 +33,6 @@ In addition to the TCP listener configuration, which is visible on the default c
             <bind-address>0.0.0.0</bind-address>
         </tcp-listener>
     </listeners>
-
-    <restrictions>
-        <max-client-id-length>65535</max-client-id-length>
-        <max-topic-length>65535</max-topic-length>
-        <max-connections>-1</max-connections>
-        <incoming-bandwidth-throttling>0</incoming-bandwidth-throttling>
-        <no-connect-idle-timeout>10000</no-connect-idle-timeout>
-    </restrictions>
-
 </hivemq>
 ----
 
