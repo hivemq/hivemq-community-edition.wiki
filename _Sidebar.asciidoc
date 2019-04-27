@@ -1,1 +1,0 @@
-** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#configuration-files[Configuration files]
