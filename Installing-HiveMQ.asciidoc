@@ -59,7 +59,7 @@ unzip hivemq-ce-<version>.zip
 +
 [source,bash]
 ----
-ln -s /opt/hivemq-<version> /opt/hivemq
+ln -s /opt/hivemq-ce-<version> /opt/hivemq
 ----
 
 . Create HiveMQ user
