@@ -47,6 +47,12 @@ cd hivemq-community-edition
 
 ./gradlew clean packaging
 ----
+. Go to the folder containing the zip file
+
+[source,bash]
+----
+cd build/zip/
+----
 
 . Extract the files
 +
