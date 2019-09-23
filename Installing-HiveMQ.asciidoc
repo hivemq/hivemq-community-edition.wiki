@@ -73,7 +73,7 @@ useradd -d /opt/hivemq hivemq
 +
 [source,bash]
 ----
-chown -R hivemq:hivemq /opt/hivemq-<version>
+chown -R hivemq:hivemq /opt/hivemq-ce-<version>
 chown -R hivemq:hivemq /opt/hivemq
 cd /opt/hivemq
 chmod +x ./bin/run.sh
