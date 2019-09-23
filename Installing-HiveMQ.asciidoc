@@ -37,34 +37,23 @@ The default installation directory is `/opt/hivemq` and the default user to run 
 Some of the following commands need root privileges, please login as root or use sudo to execute the commands.
 +
 
-. Change directory to where you want to download and install HiveMQ. By default we prefer `/opt`.
-+
-[source,bash]
-----
-cd /opt
-----
+Check out the git repository and build the binary package.
 
-. Get your evaluation version from {hivemq-downloads}[our website^].
+git clone https://github.com/hivemq/hivemq-community-edition.git
 
-. Copy the provided download link and download HiveMQ
 +
 [source,bash]
 ----
-wget --content-disposition <your download link>
-----
-+
-or
-+
-[source,bash]
-----
-curl -O -L <your download link>
+cd hivemq-community-edition
+
+./gradlew clean packaging
 ----
 
 . Extract the files
 +
 [source,bash]
 ----
-unzip hivemq-<version>.zip
+unzip hivemq-ce-<version>.zip
 ----
 
 . Create hivemq symlink
