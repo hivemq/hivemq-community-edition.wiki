@@ -37,13 +37,12 @@ The default installation directory is `/opt/hivemq` and the default user to run 
 Some of the following commands need root privileges, please login as root or use sudo to execute the commands.
 +
 
-Check out the git repository and build the binary package.
-
-git clone https://github.com/hivemq/hivemq-community-edition.git
-
+. Check out the git repository and build the binary package.
 +
 [source,bash]
 ----
+git clone https://github.com/hivemq/hivemq-community-edition.git
+
 cd hivemq-community-edition
 
 ./gradlew clean packaging
