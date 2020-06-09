@@ -1,8 +1,8 @@
 [#mqtt-config]
 == MQTT Specific Configuration Options
 
-HiveMQ is 100% compliant with the MQTT 3.1, MQTT 3.1.1 and MQTT 5.0 specifications. For those parts of the specifications that leave
-some parts open to the broker implementation, HiveMQ uses sensible default values for all MQTT related settings.
+HiveMQ is 100% compliant with the MQTT 3.1, MQTT 3.1.1 and MQTT 5.0 specifications.
+For those parts of the specifications that leave some parts open to the broker implementation, HiveMQ uses sensible default values for all MQTT related settings.
 
 .MQTT Configuration Options
 [options="header",cols="^2m,^2m,<6e"]
@@ -27,19 +27,19 @@ some parts open to the broker implementation, HiveMQ uses sensible default value
 
 |===
 
-
 [#session-msg]
 === Session- and Message Expiry
 
 HiveMQ allows the configuration of the max amount of time before a session or message expires.
-The time of expiration is requested by the clients in the `CONNECT` and `PUBLISH` packet. If the requested value
-exceeds the max value configured in the `config.xml`, HiveMQ will override the session expiry interval in the `CONNACK` packet.
-The message expiry interval will be overridden without informing the client. These configurations can help to free up some resources like disk memory or RAM.
+The time of expiration is requested by the clients in the `CONNECT` and `PUBLISH` packet.
+If the requested value exceeds the max value configured in the `config.xml`, HiveMQ will override the session expiry interval in the `CONNACK` packet.
+The message expiry interval will be overridden without informing the client.
+These configurations can help to free up some resources like disk memory or RAM.
 In scenarios, where a specific type of data (i.e. retained messages) is no longer useful after an extended period of time, it is recommended to configure an appropriate expiry time.
 Setting an expiry time may protect the broker from unexpected client behaviour.
 
-NOTE: Resources are not freed up immediately on expiration. The data will be marked as expired and ignored by the broker until it is cleaned up eventually.
-
+NOTE: Resources are not freed up immediately on expiration.
+The data will be marked as expired and ignored by the broker until it is cleaned up eventually.
 
 [#session-expiry]
 ==== Session Expiry
@@ -72,7 +72,8 @@ TIP: Because an MQTT 3 client can't set a session expiry, the max-interval will 
 ==== Message Expiry
 
 The message expiry `max-interval` value describes duration (in seconds) that has to pass after the message arrived at the broker, before it expires.
-An expired message is never published. Not publishing due to expiry can happen in the following cases:
+An expired message is never published.
+Not publishing due to expiry can happen in the following cases:
 
 * A client consumes the message too slow.
 * The message has been queued for an offline client and the messages expires before the client can consume the message.
@@ -209,10 +210,10 @@ During connection establishment the broker tells the client in the CONNACK messa
 
 The client will be disconnected by the server with a `TOPIC_ALIAS_INVALID(0x94)` reason code when it sends a PUBLISH with:
 
-*   A topic alias with value '0'.
-*   A topic alias larger than the maximum allowed by the broker.
-*   An empty topic with an unknown topic alias.
-*   An empty topic without a topic alias.
+* A topic alias with value '0'.
+* A topic alias larger than the maximum allowed by the broker.
+* An empty topic with an unknown topic alias.
+* An empty topic without a topic alias.
 
 When topic aliases are disabled in the configuration, every connecting client will receive '0' as topic aliases maximum from the broker.
 
@@ -231,8 +232,7 @@ HiveMQ has four configuration options for topic alias usage.
 |===
 
 Topic alias configuration will be validated by HiveMQ.
-When the configuration is not within the limits described in the table above,
-HiveMQ will log a warning message, showing the values that will be used instead.
+When the configuration is not within the limits described in the table above, HiveMQ will log a warning message, showing the values that will be used instead.
 
 .Example HiveMQ log statement
 [source,bash]
@@ -286,8 +286,7 @@ The identifier is associated with every topic filter in the SUBSCRIBE message.
 This information is stored by the broker within the client session.
 When a received PUBLISH is forwarded to a subscriber by the broker, the broker will add subscription identifiers to the outgoing PUBLISH messages based on matching `subscription identifier` / `topic filter` combinations of that receiving client's subscriptions.
 
-The value of a subscription identifier may range from 1 to 268,435,455.
-In case the topic of a PUBLISH matches multiple topic filters with the same identifier, the outgoing PUBLISH will contain the same subscription identifier multiple times.
+The value of a subscription identifier may range from 1 to 268,435,455. In case the topic of a PUBLISH matches multiple topic filters with the same identifier, the outgoing PUBLISH will contain the same subscription identifier multiple times.
 Unlike topic aliases, subscription identifiers do not replace the topic filter for publish messages.
 The client can override subscription identifiers by sending a new SUBSCRIBE message with the same topic filter and a different identifier.
 
@@ -337,9 +336,7 @@ By default wildcard subscriptions are enabled.
 </hivemq>
 ----
 
-
-If wildcard subscriptions are disabled and a MQTT client sends a SUBSCRIBE message containing a topic filter with a wildcard character,
-the subscription will be denied by HiveMQ.
+If wildcard subscriptions are disabled and a MQTT client sends a SUBSCRIBE message containing a topic filter with a wildcard character, the subscription will be denied by HiveMQ.
 
 The following table lists the broker's response for a denied wildcard subscription for each MQTT protocol version.
 
@@ -356,7 +353,6 @@ The following table lists the broker's response for a denied wildcard subscripti
 ----
 2018-01-01 01:02:03.040 - Client ID: my-client-id, IP:123.123.123.123 was disconnected. reason: Sent a SUBSCRIBE with a wildcard character in the topic filter 'topic/#', although wildcard subscriptions are disabled.
 ----
-
 
 [#config-mqtt-shared-subscriptions]
 === Shared Subscriptions
@@ -382,8 +378,7 @@ By default shared subscriptions are enabled.
 </hivemq>
 ----
 
-If shared subscriptions are disabled and a MQTT client sends a SUBSCRIBE message containing a topic filter that uses the shared subscription syntax,
-the subscription will be denied by HiveMQ.
+If shared subscriptions are disabled and a MQTT client sends a SUBSCRIBE message containing a topic filter that uses the shared subscription syntax, the subscription will be denied by HiveMQ.
 
 The following table lists the broker's response to a forbidden shared subscription attempt for each MQTT protocol version.
 
@@ -400,7 +395,6 @@ The following table lists the broker's response to a forbidden shared subscripti
 ----
 2018-01-01 01:02:03.040 - Client ID: my-client-id, IP:123.123.123.123 was disconnected. reason: Sent a SUBSCRIBE, which matches a shared subscription '$share/group1/#', although shared subscriptions are disabled.
 ----
-
 
 [#config-mqtt-maximum-qos]
 === Maximum Quality of Service
@@ -431,8 +425,7 @@ NOTE: In accordance with the MQTT 5 specification, this configuration does not r
 
 ==== Publishes with QoS
 
-If the maximum QoS is restricted and a MQTT client sends a PUBLISH message with a higher QoS level than configured,
-the PUBLISH will be denied by the broker.
+If the maximum QoS is restricted and a MQTT client sends a PUBLISH message with a higher QoS level than configured, the PUBLISH will be denied by the broker.
 
 The following table lists the broker's response for a denied PUBLISH for each MQTT protocol version.
 
@@ -464,13 +457,10 @@ The following table lists the handling of a denied CONNECT due to forbidden Will
 |MQTT 3.1   | CONNACK with return code `5`(Not authorized) is sent by the Broker and the client is disconnected.
 |===
 
-
-
 .Event Log output if a client sends a CONNECT with disallowed Will QoS
 ----
 2018-01-01 01:02:03.040 - Client ID: my-client-id, IP:123.123.123.123 was disconnected. reason: Sent CONNECT with Will QoS (2) higher than the allowed maximum (1).
 ----
-
 
 [#config-mqtt-retained-messages]
 === Retained Messages
@@ -522,9 +512,9 @@ The following table shows the broker's response in case a client sends a PUBLISH
 |MQTT 3.1   | The client is disconnected.
 |===
 
-
 [#msg-queue-size]
 === Queued Messages
+
 There are two possible scenarios under which HiveMQ may queue messages for a client.
 
 . Messages are published on a topic for which an offline client that has an existing session on the broker (`cleanSession=false`) has a subscription.
@@ -681,6 +671,7 @@ NOTE: The attribute 'allow-request-problem-information' has no effect for the pa
 
 [#security-all]
 ==== Example
+
 The following example provides an example configuration for all security relevant MQTT options.
 
 .Setting the security properties
@@ -713,6 +704,39 @@ The following example provides an example configuration for all security relevan
         </allow-request-problem-information>
 
     </security>
+    ...
+
+</hivemq>
+----
+
+== In-Memory Persistence
+
+HiveMQ can be configured to store persistent date in memory.
+This is useful on systems with very limited disc space or when disc I/O needs to be limited.
+However reading the config.xml and writing logs for example, will still require disc I/O operations.
+
+The following data will be stored in memory:
+
+* Client session information
+* Queued messages
+* Will messages
+* Retained messages
+* Subscriptions
+
+NOTE: When HiveMQ is stopped, the data that is stored in memory will be lost.
+
+=== Configuration
+
+.Setting the security properties
+[source,xml]
+----
+<?xml version="1.0"?>
+<hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    ...
+    <persistence>
+        <mode>in-memory</mode>
+    </persistence>
     ...
 
 </hivemq>
