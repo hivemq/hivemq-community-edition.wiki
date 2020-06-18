@@ -709,13 +709,15 @@ The following example provides an example configuration for all security relevan
 </hivemq>
 ----
 
-== In-Memory Persistence
+== In-memory Persistence
 
-HiveMQ can be configured to store persistent date in memory.
-This is useful on systems with very limited disc space or when disc I/O needs to be limited.
-However reading the config.xml and writing logs for example, will still require disc I/O operations.
+HiveMQ can be configured to store persistent data in memory.
+This is useful on systems with very limited disc space or when disc input/output (I/O) must be limited.
 
-The following data will be stored in memory:
+NOTE: Operations such as reading the config.xml and writing logs always require disc I/O operations.
+The In-memory Persistence setting does not affect these operations.
+
+In-memory Persistence stores the following persistent data in memory:
 
 * Client session information
 * Queued messages
@@ -723,11 +725,11 @@ The following data will be stored in memory:
 * Retained messages
 * Subscriptions
 
-NOTE: When HiveMQ is stopped, the data that is stored in memory will be lost.
+NOTE: When HiveMQ is stopped, data that is stored in memory is lost.
 
 === Configuration
 
-.Setting the security properties
+.Setting the persistence property
 [source,xml]
 ----
 <?xml version="1.0"?>
