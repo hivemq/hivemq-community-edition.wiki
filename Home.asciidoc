@@ -22,7 +22,7 @@
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#default-configuration[Default configuration]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#environment-variables[Using Environment variables]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#manually-set-specific-hivemq-folders[Custom HiveMQ folders]
-** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#in-memory-persistence[In-Memory Perisistence]
+** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#in-memory-persistence[In-Memory Persistence]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#ipv6[HiveMQ with IPv6]
 *** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#necessary-changes[Necessary changes]
 *** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#available-listeners-with-ipv6[Listeners]
