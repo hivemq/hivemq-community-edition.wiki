@@ -22,10 +22,12 @@
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#default-configuration[Default configuration]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#environment-variables[Using Environment variables]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#manually-set-specific-hivemq-folders[Custom HiveMQ folders]
+** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#in-memory-persistence[In-Memory Perisistence]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#ipv6[HiveMQ with IPv6]
 *** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#necessary-changes[Necessary changes]
 *** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#available-listeners-with-ipv6[Listeners]
 *** https://github.com/hivemq/hivemq-community-edition/wiki/Configuration#special-use-addresses-for-ipv6[Special-use addresses]
+
 
 * https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration[MQTT Specific Configuration Options]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#session--and-message-expiry[Session and Message Expiry]

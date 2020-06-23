@@ -129,6 +129,45 @@ Example for environment variable:
 Sets the HiveMQ home folder to `/mqtt/broker/hivemq`.
 
 
+
+[#in-memory-persistence]
+== In-memory Persistence
+
+HiveMQ can be configured to store persistent data in-memory.
+This is useful on systems with very limited disk space or when disk input/output (I/O) must be limited.
+
+NOTE: Operations such as reading the config.xml and writing logs always require disk I/O operations.
+The In-memory Persistence setting does not affect these operations.
+
+In-memory Persistence stores the following persistent data in memory:
+
+* Client session information
+* Queued messages
+* Will messages
+* Retained messages
+* Subscriptions
+
+NOTE: When HiveMQ is stopped, data that is stored in-memory is lost.
+
+=== Configuration
+
+.Setting the persistence property
+[source,xml]
+----
+<?xml version="1.0"?>
+<hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    ...
+    <persistence>
+        <mode>in-memory</mode>
+    </persistence>
+    ...
+
+</hivemq>
+----
+
+
+
 [#ip6]
 == IPv6
 
@@ -199,40 +238,3 @@ The `bind-address` in your config needs to be configured with an IPv6 address:
 |   Loopback                |   127.0.0.1   |   ::1
 |   Default multicast       |   228.8.8.8   |   ff0e::8:8:8
 |===
-
-
-[#in-memory-persistence]
-== In-memory Persistence
-
-HiveMQ can be configured to store persistent data in-memory.
-This is useful on systems with very limited disk space or when disk input/output (I/O) must be limited.
-
-NOTE: Operations such as reading the config.xml and writing logs always require disk I/O operations.
-The In-memory Persistence setting does not affect these operations.
-
-In-memory Persistence stores the following persistent data in memory:
-
-* Client session information
-* Queued messages
-* Will messages
-* Retained messages
-* Subscriptions
-
-NOTE: When HiveMQ is stopped, data that is stored in-memory is lost.
-
-=== Configuration
-
-.Setting the persistence property
-[source,xml]
-----
-<?xml version="1.0"?>
-<hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-
-    ...
-    <persistence>
-        <mode>in-memory</mode>
-    </persistence>
-    ...
-
-</hivemq>
-----
