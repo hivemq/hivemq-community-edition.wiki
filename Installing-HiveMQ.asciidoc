@@ -17,7 +17,6 @@ The zip contains the following directories:
 |bin                    |The folder with start scripts and binary files.
 |conf                   |The folder with the {config}[configurations].
 |data                   |Persistent client data and cluster data are located here.
-|license                |The folder where the HiveMQ License file(s) resides.
 |log                    |All log files can be found here.
 |extensions             |The folder where extensions reside.
 |third-party-licenses   |Information about the licenses of third party libraries can be found here.
