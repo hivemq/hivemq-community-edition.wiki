@@ -206,7 +206,7 @@ If you're running HiveMQ as daemon:
 
 === Manual installation
 
-. Clone the repository from https://github.com/hivemq/hivemq-community-edition.git and run `./gradlew clean packaging`
+. Clone the repository from https://github.com/hivemq/hivemq-community-edition.git and run `./gradlew clean hivemqZip`
 
 . Extract the +hivemq-ce-<version>.zip+ file in the build\zip folder of the repository to +C:\hivemq+ using your favorite Zip unpack utility.
 
