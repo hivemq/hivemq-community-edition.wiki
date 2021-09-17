@@ -45,7 +45,7 @@ git clone https://github.com/hivemq/hivemq-community-edition.git
 
 cd hivemq-community-edition
 
-./gradlew clean packaging
+./gradlew clean hivemqZip
 ----
 . Go to the folder containing the zip file
 +
