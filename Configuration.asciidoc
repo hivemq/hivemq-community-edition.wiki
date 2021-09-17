@@ -47,7 +47,7 @@ and name it `config.xml`.
 In many cases like a containerized environment it can be beneficial or even necessary to configure your ports, bind addresses etc. by setting environment variables on the system HiveMQ runs on. +
 HiveMQ supports this by providing placeholders which will be replaced with the content of environment variables at the time the configuration file is read.
 
-You can use `$+{YOUR_ENVVAR_NAME+}` anywhere in the config.xml file and it will be replaced with the value of the specified environment variable.
+You can use `${YOUR_ENVVAR_NAME}` anywhere in the config.xml file and it will be replaced with the value of the specified environment variable.
 
 .Set environment variable
 [source,bash]
@@ -110,7 +110,6 @@ If both a Java option and environment variable are set for the same folder, the 
 |Java Option                |Environment Variable   |Affected folder
 
 |hivemq.home                |HIVEMQ_HOME            |Base folder (`bin` needs to be a sub folder of this folder)
-|hivemq.license.folder      |HIVEMQ_LICENSE_FOLDER  |License files folder
 |hivemq.log.folder          |HIVEMQ_LOG_FOLDER      |Log files folder
 |hivemq.config.folder       |HIVEMQ_CONFIG_FOLDER   |Configuration files folder
 |hivemq.extensions.folder   |HIVEMQ_EXTENSION_FOLDER|Extension binaries folder
