@@ -50,7 +50,7 @@ cd hivemq-community-edition
 +
 [source,bash]
 ----
-cd build/zip/
+cd build/distributions/
 ----
 
 . Extract the files
