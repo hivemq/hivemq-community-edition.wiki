@@ -24,6 +24,7 @@ For those parts of the specifications that leave some parts open to the broker i
 |<<config-mqtt-maximum-qos,Maximum QoS>>                   |2          |Defines the maximum Quality of Service (QoS) level, which may be used in MQTT PUBLISH messages
 |<<config-mqtt-retained-messages,Retained Messages>>                        |true          |Defines whether retained messages are supported by HiveMQ
 |<<msg-queue-size,Queued Messages>>                        |1000          |Defines the limit of messages that can be queued per client by HiveMQ
+|<<max-topic-filters,Max topic filters per packet>>                        |10000          |Defines how many topic filters a single SUBSCRIBE or UNSUBSCRIBE may contain
 
 |===
 
@@ -547,6 +548,37 @@ The following lists available configuration options for queued messages.
             <strategy>discard</strategy>
         </queued-messages>
     </mqtt>
+    ...
+
+</hivemq>
+----
+
+[#max-topic-filters]
+=== Maximum Topic Filters per Packet
+
+The `max-topic-filters-per-packet` value limits how many topic filters a client can send in a single SUBSCRIBE or UNSUBSCRIBE packet.
+The limit protects the broker from a single packet that contains a very large number of topic filters.
+The default value is `10000`; the minimum value is `1`.
+
+When a client exceeds the limit, HiveMQ disconnects the client and does not process the packet:
+
+* MQTT 5 clients receive a DISCONNECT packet with the reason code `QUOTA_EXCEEDED` (`0x97`).
+* For MQTT 3 clients, HiveMQ closes the connection.
+
+If the configured value is lower than `1`, HiveMQ logs a warning and uses the default value.
+
+NOTE: Unlike the other options on this page, this setting is part of the `<restrictions>` element, not the `<mqtt>` element.
+
+.Example for max topic filters per packet
+[source,xml]
+----
+<?xml version="1.0"?>
+<hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    ...
+    <restrictions>
+        <max-topic-filters-per-packet>10000</max-topic-filters-per-packet>
+    </restrictions>
     ...
 
 </hivemq>

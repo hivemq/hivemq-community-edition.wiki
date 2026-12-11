@@ -42,6 +42,7 @@
 ** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#maximum-quality-of-service[Maximum QoS]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#retained-messages[Retained Messages]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#queued-messages[Queued Messages]
+** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#maximum-topic-filters-per-packet[Maximum Topic Filters per Packet]
 ** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#security-configuration[Security Configuration Options]
 *** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#allow-empty-client-id[Allow Empty Client ID]
 *** https://github.com/hivemq/hivemq-community-edition/wiki/MQTT-Specific-Configuration#payload-format-validation[PUBLISH Payload Validation]
